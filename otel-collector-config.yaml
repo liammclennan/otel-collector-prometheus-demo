@@ -1,6 +1,6 @@
 receivers:
   hostmetrics:
-    collection_interval: 1m
+    collection_interval: 10s
     scrapers:
       cpu:
       load:
@@ -12,11 +12,11 @@ receivers:
       processes:
 
 exporters:
-  prometheus:
-    endpoint: "otel-collector:8889"
+  otlphttp:
+    endpoint: http://localhost:5341/ingest/otlp
 
 service:
   pipelines:
     metrics:
       receivers: [hostmetrics]
-      exporters: [prometheus]
+      exporters: [otlphttp]
